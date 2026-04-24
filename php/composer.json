@@ -1,0 +1,13 @@
+{
+  "name": "example/php-config-service",
+  "type": "project",
+  "require": {
+    "react/http": "^1.10",
+    "react/socket": "^1.14"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  }
+}

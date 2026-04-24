@@ -1,0 +1,12 @@
+FROM dart:3.4.4 AS build
+WORKDIR /app
+COPY pubspec.yaml ./
+RUN dart pub get
+COPY bin ./bin
+RUN dart compile exe bin/server.dart -o server
+
+FROM debian:bookworm-slim
+WORKDIR /app
+COPY --from=build /app/server ./server
+EXPOSE 8080
+CMD ["./server"]

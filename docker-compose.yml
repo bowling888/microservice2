@@ -1,0 +1,65 @@
+services:
+  rust:
+    build: ./rust
+    container_name: rust-config-service
+    # profiles:
+    #   - optional
+    environment:
+      DATABASE_URI: ${DATABASE_URI:-postgres://user:pass@db:5432/app}
+      REDIS_ENDPOINT: ${REDIS_ENDPOINT:-redis://redis:6379}
+    ports:
+      - "8081:8080"
+
+  go:
+    build: ./go
+    container_name: go-config-service
+    environment:
+      DATABASE_URI: ${DATABASE_URI:-postgres://user:pass@db:5432/app}
+      REDIS_ENDPOINT: ${REDIS_ENDPOINT:-redis://redis:6379}
+    ports:
+      - "8082:8080"
+
+  javascript:
+    build: ./javascript
+    container_name: js-config-service
+    environment:
+      DATABASE_URI: ${DATABASE_URI:-postgres://user:pass@db:5432/app}
+      REDIS_ENDPOINT: ${REDIS_ENDPOINT:-redis://redis:6379}
+    ports:
+      - "8083:8080"
+
+  java:
+    build: ./java
+    container_name: java-config-service
+    environment:
+      DATABASE_URI: ${DATABASE_URI:-postgres://user:pass@db:5432/app}
+      REDIS_ENDPOINT: ${REDIS_ENDPOINT:-redis://redis:6379}
+    ports:
+      - "8084:8080"
+
+  php:
+    build: ./php
+    container_name: php-config-service
+    environment:
+      DATABASE_URI: ${DATABASE_URI:-postgres://user:pass@db:5432/app}
+      REDIS_ENDPOINT: ${REDIS_ENDPOINT:-redis://redis:6379}
+    ports:
+      - "8085:8080"
+
+  csharp:
+    build: ./csharp
+    container_name: csharp-config-service
+    environment:
+      DATABASE_URI: ${DATABASE_URI:-postgres://user:pass@db:5432/app}
+      REDIS_ENDPOINT: ${REDIS_ENDPOINT:-redis://redis:6379}
+    ports:
+      - "8086:8080"
+
+  dart:
+    build: ./dart
+    container_name: dart-config-service
+    environment:
+      DATABASE_URI: ${DATABASE_URI:-postgres://user:pass@db:5432/app}
+      REDIS_ENDPOINT: ${REDIS_ENDPOINT:-redis://redis:6379}
+    ports:
+      - "8087:8080"
